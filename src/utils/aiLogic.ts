@@ -1,11 +1,9 @@
 import type { AnalysisResult, JobRole } from '../types';
-import { jobRoles } from '../data/mockData';
 
 /**
  * Simulates AI-driven skill extraction and gap analysis
  */
-export const analyzeSkillGap = (resumeText: string, targetRoleId: string): Partial<AnalysisResult> => {
-    const role = jobRoles.find(r => r.id === targetRoleId) || jobRoles[0];
+export const analyzeSkillGap = (resumeText: string, role: JobRole): Partial<AnalysisResult> => {
     const resumeLower = resumeText.toLowerCase();
 
     const matchedSkills: string[] = [];

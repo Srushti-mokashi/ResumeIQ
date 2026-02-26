@@ -21,21 +21,21 @@ export const JobMatch: React.FC = () => {
     return (
         <div className="space-y-8 animate-in fade-in duration-500">
             <div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-2">Job Description Matcher</h3>
-                <p className="text-gray-500">Paste a job description to see how well your resume matches the specific requirements.</p>
+                <h3 className="text-2xl font-bold text-white mb-2">Job Description Matcher</h3>
+                <p className="text-slate-400">Paste a job description to see how well your resume matches the specific requirements.</p>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 <div className="space-y-6">
                     <Card className="flex-1" title="Target Job Description">
                         <textarea
-                            className="w-full h-80 p-4 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none text-sm leading-relaxed resize-none"
+                            className="w-full h-80 p-4 bg-slate-950 border border-slate-800 rounded-xl focus:ring-2 focus:ring-primary-900/50 focus:border-primary-500 outline-none text-sm leading-relaxed resize-none text-slate-200"
                             placeholder="Paste the job description here (Role, Responsibilities, Requirements)..."
                             value={jobDescription}
                             onChange={(e) => setJobDescription(e.target.value)}
                         />
                         <div className="mt-4 flex justify-between items-center">
-                            <span className="text-xs text-gray-400 font-medium">Character Count: {jobDescription.length}</span>
+                            <span className="text-xs text-slate-500 font-medium">Character Count: {jobDescription.length}</span>
                             <Button
                                 onClick={handleRunMatch}
                                 disabled={!resumeText || !jobDescription}
@@ -49,22 +49,22 @@ export const JobMatch: React.FC = () => {
 
                 <div className="space-y-6">
                     {!analysisResults?.jobMatch ? (
-                        <div className="h-full flex flex-col items-center justify-center p-12 bg-white rounded-xl border border-dashed border-gray-300">
-                            <Search className="w-12 h-12 text-gray-300 mb-4" />
-                            <p className="text-gray-400 text-center text-sm max-w-xs">
+                        <div className="h-full flex flex-col items-center justify-center p-12 bg-slate-900 rounded-xl border border-dashed border-slate-800">
+                            <Search className="w-12 h-12 text-slate-700 mb-4" />
+                            <p className="text-slate-500 text-center text-sm max-w-xs font-medium">
                                 Enter a job description and click 'Compare Now' to see semantic matching results.
                             </p>
                         </div>
                     ) : (
                         <div className="space-y-6">
-                            <Card className="bg-primary-50 border-primary-100">
+                            <Card className="bg-primary-900/10 border-primary-500/20">
                                 <div className="flex items-center gap-6">
-                                    <div className="shrink-0 w-24 h-24 rounded-full bg-white flex items-center justify-center border-4 border-primary-500">
-                                        <span className="text-3xl font-black text-primary-700">{analysisResults.jobMatch.score}%</span>
+                                    <div className="shrink-0 w-24 h-24 rounded-full bg-slate-900 flex items-center justify-center border-4 border-primary-500">
+                                        <span className="text-3xl font-black text-primary-500">{analysisResults.jobMatch.score}%</span>
                                     </div>
                                     <div>
-                                        <h4 className="text-lg font-bold text-gray-900">Semantic Match Score</h4>
-                                        <p className="text-sm text-gray-600 mt-1">Based on keyword overlap and contextual relevance.</p>
+                                        <h4 className="text-lg font-bold text-white">Semantic Match Score</h4>
+                                        <p className="text-sm text-slate-400 mt-1">Based on keyword overlap and contextual relevance.</p>
                                         <div className="mt-2 flex gap-2">
                                             <Badge variant={analysisResults.jobMatch.score > 75 ? 'success' : 'info'}>
                                                 {analysisResults.jobMatch.score > 75 ? 'Great Match' : 'Potential Fit'}
@@ -82,7 +82,7 @@ export const JobMatch: React.FC = () => {
                                         </Badge>
                                     ))}
                                     {analysisResults.jobMatch.missingKeywords.length === 0 && (
-                                        <p className="text-sm text-accent-600 font-medium italic">Perfect keyword alignment!</p>
+                                        <p className="text-sm text-emerald-500 font-medium italic">Perfect keyword alignment!</p>
                                     )}
                                 </div>
                             </Card>
@@ -90,18 +90,18 @@ export const JobMatch: React.FC = () => {
                             <Card title="Strategic Recommendations">
                                 <div className="space-y-4">
                                     {analysisResults.jobMatch.recommendations.map((rec, i) => (
-                                        <div key={i} className="flex gap-3 text-sm text-gray-600 items-start">
+                                        <div key={i} className="flex gap-3 text-sm text-slate-400 items-start font-medium leading-relaxed">
                                             <div className="w-1.5 h-1.5 rounded-full bg-primary-500 mt-2 shrink-0" />
                                             {rec}
                                         </div>
                                     ))}
                                 </div>
-                                <div className="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between">
-                                    <div className="flex items-center gap-2 text-primary-600">
+                                <div className="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
+                                    <div className="flex items-center gap-2 text-primary-500">
                                         <AlertCircle className="w-4 h-4" />
                                         <span className="text-xs font-bold uppercase tracking-wider">Expert Tip</span>
                                     </div>
-                                    <span className="text-xs font-medium text-gray-500 italic">Tailor your summary section.</span>
+                                    <span className="text-xs font-medium text-slate-500 italic">Tailor your summary section.</span>
                                 </div>
                             </Card>
                         </div>

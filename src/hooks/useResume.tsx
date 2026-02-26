@@ -1,5 +1,6 @@
-import React, { createContext, useContext, useState, type ReactNode } from 'react';
-import type { AnalysisResult } from '../types';
+import React, { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
+import type { AnalysisResult, JobRole } from '../types';
+import { api } from '../utils/api';
 
 interface ResumeContextType {
     resumeText: string;
@@ -8,6 +9,7 @@ interface ResumeContextType {
     setAnalysisResults: (results: Partial<AnalysisResult>) => void;
     targetRole: string;
     setTargetRole: (role: string) => void;
+    jobRoles: JobRole[];
     isLoading: boolean;
     setIsLoading: (loading: boolean) => void;
 }
@@ -18,7 +20,20 @@ export const ResumeProvider: React.FC<{ children: ReactNode }> = ({ children }) 
     const [resumeText, setResumeText] = useState('');
     const [analysisResults, setAnalysisResults] = useState<Partial<AnalysisResult> | null>(null);
     const [targetRole, setTargetRole] = useState('frontend-dev');
+    const [jobRoles, setJobRoles] = useState<JobRole[]>([]);
     const [isLoading, setIsLoading] = useState(false);
+
+    useEffect(() => {
+        const fetchRoles = async () => {
+            try {
+                const roles = await api.getJobRoles();
+                setJobRoles(roles);
+            } catch (error) {
+                console.error('Failed to fetch job roles:', error);
+            }
+        };
+        fetchRoles();
+    }, []);
 
     return (
         <ResumeContext.Provider value={{
@@ -28,6 +43,7 @@ export const ResumeProvider: React.FC<{ children: ReactNode }> = ({ children }) 
             setAnalysisResults,
             targetRole,
             setTargetRole,
+            jobRoles,
             isLoading,
             setIsLoading
         }}>

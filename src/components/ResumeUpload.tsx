@@ -51,8 +51,8 @@ export const ResumeUpload: React.FC<ResumeUploadProps> = ({ onUpload }) => {
             <div
                 className={cn(
                     "relative border-2 border-dashed rounded-2xl p-12 transition-all duration-300 text-center",
-                    dragActive ? "border-primary-500 bg-primary-50" : "border-gray-300 bg-white hover:border-primary-400 hover:bg-gray-50",
-                    fileName ? "border-accent-500 bg-accent-50" : ""
+                    dragActive ? "border-primary-500 bg-primary-900/10" : "border-slate-800 bg-slate-900 hover:border-slate-700 hover:bg-slate-800/50",
+                    fileName ? "border-primary-400 bg-primary-900/20" : ""
                 )}
                 onDragEnter={handleDrag}
                 onDragLeave={handleDrag}
@@ -69,23 +69,23 @@ export const ResumeUpload: React.FC<ResumeUploadProps> = ({ onUpload }) => {
                 <div className="flex flex-col items-center">
                     {fileName ? (
                         <>
-                            <div className="w-16 h-16 bg-accent-100 rounded-full flex items-center justify-center mb-4">
-                                <CheckCircle2 className="w-8 h-8 text-accent-600" />
+                            <div className="w-16 h-16 bg-primary-900/30 rounded-full flex items-center justify-center mb-4 border border-primary-500/30">
+                                <CheckCircle2 className="w-8 h-8 text-primary-400" />
                             </div>
-                            <h4 className="text-xl font-semibold text-gray-900 mb-1">{fileName}</h4>
-                            <p className="text-gray-500 mb-6">File uploaded successfully</p>
+                            <h4 className="text-xl font-semibold text-white mb-1">{fileName}</h4>
+                            <p className="text-slate-400 mb-6 font-medium">File uploaded successfully</p>
                             <Button variant="outline" size="sm" onClick={() => setFileName(null)}>
                                 Change File
                             </Button>
                         </>
                     ) : (
                         <>
-                            <div className="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mb-4">
-                                <Upload className="w-8 h-8 text-primary-600" />
+                            <div className="w-16 h-16 bg-slate-800 rounded-full flex items-center justify-center mb-4 border border-slate-700">
+                                <Upload className="w-8 h-8 text-primary-500" />
                             </div>
-                            <h4 className="text-xl font-semibold text-gray-900 mb-1">Upload your resume</h4>
-                            <p className="text-gray-500 mb-6 font-medium">Drag and drop or click to browse</p>
-                            <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-gray-400">
+                            <h4 className="text-xl font-semibold text-white mb-1">Upload your resume</h4>
+                            <p className="text-slate-400 mb-6 font-medium">Drag and drop or click to browse</p>
+                            <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-slate-500 font-medium tracking-wide">
                                 <div className="flex items-center gap-1">
                                     <FileText className="w-3 h-3" /> PDF, DOCX, TXT
                                 </div>

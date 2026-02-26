@@ -33,3 +33,17 @@ export interface AnalysisResult {
         recommendations: string[];
     };
 }
+
+export interface Scan {
+    id: string;
+    date: string;
+    roleId: string;
+    resumeText: string;
+    results: AnalysisResult;
+}
+
+export interface UserProfile {
+    name: string;
+    recentScore: number;
+    scansCount: number;
+}
